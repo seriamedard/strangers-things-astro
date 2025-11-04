@@ -1,0 +1,320 @@
+---
+// src/components/Episodes.astro
+const episodes = [
+  {
+    id: 1,
+    title: 'Chapter One: The Vanishing',
+    season: 'Season 1',
+    description: 'A young boy mysteriously disappears, and his mother, a police chief, and his friends must confront terrifying forces.',
+    tag: 'Pilot',
+    image: '/images/episode-1-vanishing.jpg'
+  },
+  {
+    id: 2,
+    title: 'The Mind Flayer Returns',
+    season: 'Season 2',
+    description: 'Will\'s visions grow more disturbing as an ancient evil awakens and threatens the town of Hawkins.',
+    tag: 'Popular',
+    image: '/images/episode-2-mind-flayer.webp'
+  },
+  {
+    id: 3,
+    title: 'The Battle of Starcourt',
+    season: 'Season 3',
+    description: 'Summer brings new jobs and budding romance, but the gang faces their most dangerous threat yet at the mall.',
+    tag: 'Epic',
+    image: '/images/episode-3-starcourt.png'
+  }
+];
+---
+
+<section class="episodes" id="episodes">
+  <div class="container">
+    <div class="episodes-header">
+      <h2 class="section-title glow-red">Popular Episodes</h2>
+      <p class="section-description">
+        Relive the most iconic moments from Hawkins' darkest adventures
+      </p>
+    </div>
+    
+    <div class="episodes-grid">
+      {episodes.map((episode) => (
+        <article class="episode-card" data-episode-id={episode.id}>
+          <div class="episode-image-wrapper">
+            <picture>
+              <!-- Version WebP optimisée -->
+              <source 
+                type="image/webp" 
+                srcset={episode.image.replace(/\.(png|jpg|jpeg)$/, '.webp')}
+                width="400"
+                height="500"
+              />
+              <!-- Fallback original -->
+              <img 
+                src={episode.image} 
+                alt={`${episode.title} - ${episode.season}`}
+                class="episode-image"
+                loading="lazy"
+                width="400"
+                height="500"
+                decoding="async"
+              />
+            </picture>
+            <span class="episode-tag">{episode.tag}</span>
+          </div>
+          
+          <div class="episode-content">
+            <span class="episode-season">{episode.season}</span>
+            <h3 class="episode-title">{episode.title}</h3>
+            <p class="episode-description">{episode.description}</p>
+            <a href="#watch" class="episode-link" aria-label={`Watch ${episode.title}`}>
+              Watch Now
+              <svg class="episode-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .episodes {
+    padding: var(--space-4xl) 0;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(11, 28, 59, 0.2) 50%,
+      transparent 100%
+    );
+  }
+  
+  .episodes-header {
+    text-align: center;
+    margin-bottom: var(--space-3xl);
+  }
+  
+  .section-title {
+    margin-bottom: var(--space-md);
+  }
+  
+  .section-description {
+    font-size: 1.125rem;
+    color: var(--color-text-secondary);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .episodes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--space-2xl);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .episode-card {
+    background: rgba(10, 10, 10, 0.7);
+    border: 2px solid transparent;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: all var(--transition-base);
+    position: relative;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  
+  .episode-card.visible {
+    animation: fadeInCard 0.6s ease-out forwards;
+  }
+  
+  @keyframes fadeInCard {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .episode-card:hover {
+    border-color: var(--color-glow-red);
+    box-shadow: 
+      0 0 20px rgba(255, 0, 60, 0.4),
+      0 10px 30px rgba(0, 0, 0, 0.6);
+    transform: translateY(-10px) rotateX(2deg);
+  }
+  
+  .episode-image-wrapper {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--color-dark-blue);
+  }
+  
+  .episode-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform var(--transition-slow);
+  }
+  
+  .episode-card:hover .episode-image {
+    transform: scale(1.05);
+  }
+  
+  .episode-tag {
+    position: absolute;
+    top: var(--space-md);
+    right: var(--space-md);
+    background: var(--color-glow-red);
+    color: var(--color-text-primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--radius-full);
+    box-shadow: var(--glow-red);
+  }
+  
+  .episode-content {
+    padding: var(--space-xl);
+  }
+  
+  .episode-season {
+    display: inline-block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-accent-cyan);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: var(--space-sm);
+  }
+  
+  .episode-title {
+    font-size: 1.5rem;
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-md);
+    line-height: 1.3;
+  }
+  
+  .episode-description {
+    font-size: 0.95rem;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+    margin-bottom: var(--space-lg);
+  }
+  
+  .episode-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-weight: 600;
+    color: var(--color-accent-cyan);
+    transition: all var(--transition-base);
+    text-transform: uppercase;
+    font-size: 0.875rem;
+    letter-spacing: 0.05em;
+  }
+  
+  .episode-link:hover {
+    gap: var(--space-md);
+    text-shadow: var(--glow-cyan);
+  }
+  
+  .episode-arrow {
+    transition: transform var(--transition-base);
+  }
+  
+  .episode-link:hover .episode-arrow {
+    transform: translateX(4px);
+  }
+  
+  /* Mobile Styles */
+  @media (max-width: 768px) {
+    .episodes {
+      padding: var(--space-3xl) 0;
+    }
+    
+    .episodes-header {
+      margin-bottom: var(--space-2xl);
+    }
+    
+    .episodes-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+    }
+    
+    .episode-card:hover {
+      transform: translateY(-5px);
+    }
+  }
+  
+  /* Horizontal scroll alternative for mobile */
+  @media (max-width: 640px) {
+    .episodes-grid {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-lg);
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-glow-red) rgba(0, 0, 0, 0.3);
+    }
+    
+    .episode-card {
+      flex: 0 0 85%;
+      scroll-snap-align: center;
+    }
+    
+    .episodes-grid::-webkit-scrollbar {
+      height: 8px;
+    }
+    
+    .episodes-grid::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: var(--radius-full);
+    }
+    
+    .episodes-grid::-webkit-scrollbar-thumb {
+      background: var(--color-glow-red);
+      border-radius: var(--radius-full);
+    }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .episode-card {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+    
+    .episode-card:hover {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  // Intersection Observer for fade-in animation
+  const episodeObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, index * 150);
+          episodeObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.2 }
+  );
+  
+  document.querySelectorAll('.episode-card').forEach((card) => {
+    episodeObserver.observe(card);
+  });
+</script>
+

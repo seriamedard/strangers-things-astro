@@ -1,0 +1,215 @@
+---
+// src/components/Partners.astro
+const partners = [
+  {
+    name: 'Netflix',
+    logo: '/images/partners-netflix.svg',
+    url: 'https://www.netflix.com'
+  },
+  {
+    name: 'Hawkins Lab',
+    logo: '/images/partners-hawkins-lab.svg',
+    url: '#'
+  },
+  {
+    name: 'Surfer Boy Pizza',
+    logo: '/images/partners-surfer-boy-pizza.svg',
+    url: '#'
+  }
+];
+---
+
+<section class="partners" id="partners">
+  <div class="container">
+    <div class="partners-header">
+      <h2 class="section-title glow-red">Partners & Collaborators</h2>
+      <p class="section-description">
+        Trusted allies in bringing Hawkins to life
+      </p>
+    </div>
+    
+    <div class="partners-grid">
+      {partners.map((partner) => (
+        <a 
+          href={partner.url} 
+          class="partner-card"
+          target={partner.url.startsWith('http') ? '_blank' : '_self'}
+          rel={partner.url.startsWith('http') ? 'noopener noreferrer' : undefined}
+          aria-label={`Visit ${partner.name}`}
+        >
+          <div class="partner-logo-wrapper">
+            <img 
+              src={partner.logo} 
+              alt={`${partner.name} logo`}
+              class="partner-logo"
+              loading="lazy"
+              width="200"
+              height="60"
+            />
+          </div>
+          <span class="partner-name sr-only">{partner.name}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .partners {
+    padding: var(--space-4xl) 0;
+    background: rgba(10, 10, 10, 0.3);
+    position: relative;
+  }
+  
+  .partners::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--color-glow-red) 50%,
+      transparent 100%
+    );
+    box-shadow: 0 0 10px var(--color-glow-red);
+  }
+  
+  .partners-header {
+    text-align: center;
+    margin-bottom: var(--space-3xl);
+  }
+  
+  .partners-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--space-2xl);
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  
+  .partner-card {
+    background: var(--color-dark-blue);
+    border: 2px solid rgba(0, 255, 240, 0.2);
+    border-radius: var(--radius-lg);
+    padding: var(--space-2xl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 150px;
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  
+  .partner-card.visible {
+    animation: fadeInScale 0.5s ease-out forwards;
+  }
+  
+  @keyframes fadeInScale {
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  
+  .partner-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(0, 255, 240, 0.05) 0%,
+      transparent 100%
+    );
+    opacity: 0;
+    transition: opacity var(--transition-base);
+  }
+  
+  .partner-card:hover::before {
+    opacity: 1;
+  }
+  
+  .partner-card:hover {
+    border-color: var(--color-accent-cyan);
+    box-shadow: 
+      0 0 20px rgba(0, 255, 240, 0.4),
+      inset 0 0 30px rgba(0, 255, 240, 0.1);
+    transform: translateY(-5px);
+    filter: brightness(1.2);
+  }
+  
+  .partner-logo-wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 200px;
+    width: 100%;
+  }
+  
+  .partner-logo {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: grayscale(20%) opacity(0.9);
+    transition: filter var(--transition-base);
+  }
+  
+  .partner-card:hover .partner-logo {
+    filter: grayscale(0%) opacity(1);
+  }
+  
+  /* Mobile Styles */
+  @media (max-width: 768px) {
+    .partners {
+      padding: var(--space-3xl) 0;
+    }
+    
+    .partners-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+    
+    .partner-card {
+      min-height: 120px;
+      padding: var(--space-xl);
+    }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .partner-card {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+    
+    .partner-card:hover {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  // Intersection Observer for partners
+  const partnerObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, index * 100);
+          partnerObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.2 }
+  );
+  
+  document.querySelectorAll('.partner-card').forEach((card) => {
+    partnerObserver.observe(card);
+  });
+</script>
+

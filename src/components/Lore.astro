@@ -1,0 +1,236 @@
+---
+// src/components/Lore.astro
+---
+
+<section class="lore red-mist" id="lore">
+  <div class="container">
+    <div class="lore-wrapper">
+      <div class="lore-visual">
+        <div class="lore-image-wrapper">
+          <div class="lore-image-placeholder">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 600" fill="none">
+              <defs>
+                <radialGradient id="gateGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" style="stop-color:#FF003C;stop-opacity:0.8" />
+                  <stop offset="100%" style="stop-color:#0B1C3B;stop-opacity:0" />
+                </radialGradient>
+              </defs>
+              <rect width="500" height="600" fill="#0A0A0A"/>
+              <circle cx="250" cy="300" r="150" fill="url(#gateGlow)"/>
+              <circle cx="250" cy="300" r="100" fill="none" stroke="#FF003C" stroke-width="3" opacity="0.6">
+                <animate attributeName="r" from="100" to="120" dur="2s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" from="0.6" to="0.2" dur="2s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="250" cy="300" r="80" fill="none" stroke="#00FFF0" stroke-width="2" opacity="0.4"/>
+              <text x="250" y="480" font-family="serif" font-size="24" fill="#F5F5F5" text-anchor="middle" opacity="0.7">THE GATE</text>
+            </svg>
+          </div>
+          <div class="lore-glow-effect" aria-hidden="true"></div>
+        </div>
+      </div>
+      
+      <div class="lore-content">
+        <h2 class="lore-title glow-red">Enter the Upside Down</h2>
+        <div class="lore-text">
+          <p>
+            Beneath the quiet surface of Hawkins, Indiana, lies a parallel dimension of darkness and decay — <strong>the Upside Down</strong>. A mirror world where time stands still, shadows whisper, and monstrous creatures hunt.
+          </p>
+          <p>
+            Born from secret experiments at Hawkins National Laboratory, this alternate reality threatens to consume everything. The gate between worlds grows wider, and only a group of unlikely heroes stands between our world and total annihilation.
+          </p>
+          <p>
+            Eleven, a girl with psychokinetic powers. Mike, Dustin, Lucas, and Will — friends bound by loyalty and courage. Together with Joyce Byers and Chief Jim Hopper, they face nightmares beyond imagination.
+          </p>
+          <p class="lore-highlight">
+            The Mind Flayer watches. The Demogorgon hunts. And the clock is ticking.
+          </p>
+        </div>
+        
+        <div class="lore-cta" id="watch">
+          <a href="https://www.netflix.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            Watch Now on Netflix
+          </a>
+          <p class="lore-note">Available worldwide on Netflix</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .lore {
+    padding: var(--space-4xl) 0;
+    background: linear-gradient(
+      135deg,
+      rgba(11, 28, 59, 0.4) 0%,
+      rgba(10, 10, 10, 0.8) 100%
+    );
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .lore-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3xl);
+    align-items: center;
+  }
+  
+  .lore-visual {
+    position: relative;
+  }
+  
+  .lore-image-wrapper {
+    position: relative;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: 
+      0 20px 60px rgba(0, 0, 0, 0.8),
+      0 0 40px rgba(255, 0, 60, 0.3);
+  }
+  
+  .lore-image-placeholder svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  
+  .lore-glow-effect {
+    position: absolute;
+    inset: -50%;
+    background: radial-gradient(
+      circle,
+      rgba(255, 0, 60, 0.3) 0%,
+      transparent 70%
+    );
+    animation: pulse 3s ease-in-out infinite;
+    pointer-events: none;
+  }
+  
+  @keyframes pulse {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.1); }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .lore-glow-effect {
+      animation: none;
+    }
+  }
+  
+  .lore-content {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  
+  .lore-content.visible {
+    animation: slideInRight 0.8s ease-out forwards;
+  }
+  
+  @keyframes slideInRight {
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  .lore-title {
+    margin-bottom: var(--space-xl);
+    font-size: clamp(2rem, 4vw, 3rem);
+  }
+  
+  .lore-text {
+    margin-bottom: var(--space-2xl);
+  }
+  
+  .lore-text p {
+    margin-bottom: var(--space-lg);
+    line-height: 1.8;
+    color: var(--color-text-primary);
+  }
+  
+  .lore-text strong {
+    color: var(--color-accent-cyan);
+    font-weight: 600;
+  }
+  
+  .lore-highlight {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--color-accent-amber);
+    font-style: italic;
+    padding: var(--space-lg);
+    border-left: 4px solid var(--color-glow-red);
+    background: rgba(255, 0, 60, 0.1);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  }
+  
+  .lore-cta {
+    margin-top: var(--space-2xl);
+  }
+  
+  .lore-note {
+    margin-top: var(--space-md);
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    font-style: italic;
+  }
+  
+  /* Mobile Styles */
+  @media (max-width: 968px) {
+    .lore {
+      padding: var(--space-3xl) 0;
+    }
+    
+    .lore-wrapper {
+      grid-template-columns: 1fr;
+      gap: var(--space-2xl);
+    }
+    
+    .lore-visual {
+      order: -1;
+    }
+    
+    .lore-title {
+      font-size: 2rem;
+    }
+    
+    .lore-text p {
+      font-size: 1rem;
+    }
+    
+    .lore-highlight {
+      font-size: 1.125rem;
+      padding: var(--space-md);
+    }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .lore-content {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  // Intersection Observer for lore content
+  const loreObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          loreObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.3 }
+  );
+  
+  const loreContent = document.querySelector('.lore-content');
+  if (loreContent) {
+    loreObserver.observe(loreContent);
+  }
+</script>
+

@@ -1,0 +1,265 @@
+---
+// src/components/Testimonials.astro
+const testimonials = [
+  {
+    id: 1,
+    quote: "A masterclass in nostalgia and horror. Every frame is crafted with meticulous attention to the '80s aesthetic.",
+    author: 'Sarah Mitchell',
+    role: 'TV Critic, Entertainment Weekly',
+    rating: 5,
+    avatar: 'SM'
+  },
+  {
+    id: 2,
+    quote: "The Duffer Brothers have created something truly special. It's scary, heartfelt, and utterly binge-worthy.",
+    author: 'Marcus Chen',
+    role: 'Film Reviewer, Rolling Stone',
+    rating: 5,
+    avatar: 'MC'
+  },
+  {
+    id: 3,
+    quote: "From the synth soundtrack to the supernatural suspense, this show captures lightning in a bottle.",
+    author: 'Elena Rodriguez',
+    role: 'Pop Culture Editor, Variety',
+    rating: 5,
+    avatar: 'ER'
+  }
+];
+---
+
+<section class="testimonials">
+  <div class="container">
+    <div class="testimonials-header">
+      <h2 class="section-title glow-red">What Critics Say</h2>
+      <p class="section-description">
+        Praised by audiences and critics alike for its gripping storytelling
+      </p>
+    </div>
+    
+    <div class="testimonials-grid">
+      {testimonials.map((testimonial) => (
+        <article class="testimonial-card">
+          <div class="testimonial-stars" aria-label={`${testimonial.rating} out of 5 stars`}>
+            {Array.from({ length: testimonial.rating }).map((_, i) => (
+              <svg class="star" key={i} width="20" height="20" viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 0L12.2451 6.90983H19.5106L13.6327 11.1803L15.8779 18.0902L10 13.8197L4.12215 18.0902L6.36729 11.1803L0.489435 6.90983H7.75486L10 0Z"/>
+              </svg>
+            ))}
+          </div>
+          
+          <blockquote class="testimonial-quote">
+            "{testimonial.quote}"
+          </blockquote>
+          
+          <div class="testimonial-author">
+            <div class="author-avatar" aria-hidden="true">
+              <span>{testimonial.avatar}</span>
+            </div>
+            <div class="author-info">
+              <cite class="author-name">{testimonial.author}</cite>
+              <p class="author-role">{testimonial.role}</p>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .testimonials {
+    padding: var(--space-4xl) 0;
+    background: rgba(10, 10, 10, 0.5);
+    position: relative;
+  }
+  
+  .testimonials::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+      radial-gradient(
+        ellipse at top,
+        rgba(211, 30, 37, 0.1) 0%,
+        transparent 50%
+      );
+    pointer-events: none;
+  }
+  
+  .testimonials-header {
+    text-align: center;
+    margin-bottom: var(--space-3xl);
+    position: relative;
+    z-index: 1;
+  }
+  
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-2xl);
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .testimonial-card {
+    background: rgba(11, 28, 59, 0.4);
+    border: 1px solid rgba(0, 255, 240, 0.2);
+    border-radius: var(--radius-lg);
+    padding: var(--space-2xl);
+    transition: all var(--transition-base);
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  
+  .testimonial-card.visible {
+    animation: fadeInTestimonial 0.6s ease-out forwards;
+  }
+  
+  @keyframes fadeInTestimonial {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .testimonial-card:hover {
+    border-color: var(--color-accent-cyan);
+    box-shadow: 
+      0 0 20px rgba(0, 255, 240, 0.2),
+      inset 0 0 30px rgba(0, 255, 240, 0.05);
+    transform: translateY(-5px);
+  }
+  
+  .testimonial-stars {
+    display: flex;
+    gap: var(--space-xs);
+    margin-bottom: var(--space-lg);
+    color: var(--color-accent-amber);
+  }
+  
+  .star {
+    filter: drop-shadow(0 0 2px rgba(255, 179, 0, 0.5));
+  }
+  
+  .testimonial-quote {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-xl);
+    font-style: italic;
+  }
+  
+  .testimonial-quote::before {
+    content: '"';
+    font-size: 3rem;
+    color: var(--color-accent-cyan);
+    opacity: 0.3;
+    font-family: Georgia, serif;
+    line-height: 0;
+    position: absolute;
+    margin-left: -0.5em;
+    margin-top: -0.2em;
+  }
+  
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding-top: var(--space-lg);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .author-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: var(--radius-full);
+    background: linear-gradient(135deg, var(--color-accent-cyan), var(--color-dark-blue));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--color-shadow-black);
+    flex-shrink: 0;
+    box-shadow: 0 0 15px rgba(0, 255, 240, 0.4);
+  }
+  
+  .author-info {
+    flex: 1;
+  }
+  
+  .author-name {
+    display: block;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    font-style: normal;
+    margin-bottom: var(--space-xs);
+  }
+  
+  .author-role {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    line-height: 1.4;
+  }
+  
+  /* Mobile Styles */
+  @media (max-width: 768px) {
+    .testimonials {
+      padding: var(--space-3xl) 0;
+    }
+    
+    .testimonials-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+    }
+    
+    .testimonial-card {
+      padding: var(--space-xl);
+    }
+    
+    .testimonial-quote {
+      font-size: 1rem;
+    }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .testimonial-card {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+    
+    .testimonial-card:hover {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  // Intersection Observer for testimonials
+  const testimonialObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, index * 150);
+          testimonialObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.2 }
+  );
+  
+  document.querySelectorAll('.testimonial-card').forEach((card) => {
+    testimonialObserver.observe(card);
+  });
+</script>
+

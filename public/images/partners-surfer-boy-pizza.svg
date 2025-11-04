@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" fill="none">
+  <rect width="200" height="60" fill="transparent"/>
+  <circle cx="35" cy="30" r="18" fill="#FFB300"/>
+  <path d="M 35 12 L 40 25 L 53 25 L 42 33 L 47 46 L 35 38 L 23 46 L 28 33 L 17 25 L 30 25 Z" fill="#FF6E40"/>
+  <text x="65" y="25" font-family="Arial, sans-serif" font-size="12" fill="#FFB300" font-weight="bold">SURFER BOY</text>
+  <text x="65" y="40" font-family="Arial, sans-serif" font-size="12" fill="#FF6E40" font-weight="bold">PIZZA</text>
+</svg>
+

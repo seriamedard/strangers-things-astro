@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" fill="none">
+  <rect width="200" height="60" fill="transparent"/>
+  <circle cx="40" cy="30" r="20" stroke="#00FFF0" stroke-width="2" fill="none"/>
+  <line x1="40" y1="15" x2="40" y2="45" stroke="#00FFF0" stroke-width="2"/>
+  <line x1="25" y1="30" x2="55" y2="30" stroke="#00FFF0" stroke-width="2"/>
+  <text x="70" y="35" font-family="monospace" font-size="16" fill="#F5F5F5" font-weight="bold">HAWKINS LAB</text>
+</svg>
+

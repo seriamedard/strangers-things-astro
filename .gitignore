@@ -1,0 +1,87 @@
+# build output
+dist/
+.output/
+.vercel/
+.netlify/
+
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# environment variables
+.env
+.env.production
+.env.local
+.env.*.local
+
+# macOS-specific files
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+
+# Windows-specific files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# IDE setting folders
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+*.cache
+
+# Image optimization temporary files
+public/images/*-temp.*
+public/images/temp_*
+public/images/*.tmp
+
+# Optional: Keep only optimized WebP images
+# Uncomment these lines if you want to exclude original heavy images
+# public/images/*.png
+# public/images/*.jpg
+# public/images/*.jpeg
+# But keep SVG and WebP
+# !public/images/*.svg
+# !public/images/*.webp
+# !public/images/favicon.svg
+
+# Lighthouse reports
+*.lighthouse-ci/
+lighthouse-results/
+*.lighthouse.json
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# OS generated files
+.Spotlight-V100
+.Trashes
+Icon?
+._*
+
+# Lock files (optional - uncomment if you want to ignore them)
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
+

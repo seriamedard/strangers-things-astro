@@ -1,0 +1,299 @@
+---
+// src/components/Hero.astro
+---
+
+<section class="hero grain-effect scanlines" id="home">
+  <!-- Image LCP optimisée avec fetchpriority -->
+  <img 
+    src="/images/poster-hero.png" 
+    alt="Stranger Things Background"
+    class="hero-bg-image"
+    fetchpriority="high"
+    width="1920"
+    height="1080"
+    decoding="async"
+  />
+  
+  <div class="hero-overlay"></div>
+  <div class="hero-mist red-mist"></div>
+  
+  <div class="container hero-container">
+    <div class="hero-content">
+      <h1 class="hero-title flicker">Welcome to Hawkins</h1>
+      <p class="hero-subtitle">
+        A retro-horror web experience inspired by the neon dread of the Upside Down — where nostalgia, fear, and design collide.
+      </p>
+      <div class="hero-cta">
+        <a href="#lore" class="btn btn-primary">
+          Enter the Upside Down
+        </a>
+      </div>
+    </div>
+  </div>
+  
+  <div class="hero-scroll-indicator" aria-hidden="true">
+    <span class="scroll-arrow"></span>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: linear-gradient(180deg, 
+      rgba(11, 28, 59, 0.4) 0%, 
+      rgba(10, 10, 10, 0.8) 100%
+    );
+  }
+  
+  /* Image de fond optimisée séparée */
+  .hero-bg-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    will-change: transform;
+  }
+  
+  @media (min-width: 769px) {
+    .hero-bg-image {
+      transform: translateZ(0); /* Force GPU acceleration */
+    }
+  }
+  
+  /* Fallback if image doesn't exist */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(circle at 50% 50%, 
+        rgba(211, 30, 37, 0.1) 0%, 
+        rgba(10, 10, 10, 0.9) 100%
+      );
+    z-index: 0;
+  }
+  
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      var(--color-dark-blue) 0%,
+      transparent 30%,
+      transparent 70%,
+      var(--color-shadow-black) 100%
+    );
+    z-index: 1;
+  }
+  
+  .hero-mist {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+  
+  .hero-container {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    padding: var(--space-4xl) var(--container-padding);
+  }
+  
+  .hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .hero-title {
+    margin-bottom: var(--space-xl);
+    line-height: 1.1;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    
+    /* Gradient de texte animé moderne */
+    background: linear-gradient(
+      120deg,
+      #FF003C 0%,
+      #D31E25 20%,
+      #FF6E40 40%,
+      #FFB300 60%,
+      #00FFF0 80%,
+      #FF003C 100%
+    );
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    
+    /* Ombres multiples pour effet 3D profond */
+    filter: drop-shadow(0 0 20px rgba(255, 0, 60, 0.8))
+            drop-shadow(0 0 40px rgba(255, 0, 60, 0.5))
+            drop-shadow(0 4px 8px rgba(0, 0, 0, 0.9))
+            drop-shadow(2px 2px 0 rgba(211, 30, 37, 0.8));
+    
+    /* Animation du gradient */
+    animation: gradientShift 8s ease infinite, titlePulse 4s ease-in-out infinite;
+    
+    /* Transformation 3D subtile */
+    transform: perspective(500px) rotateX(2deg);
+    transform-style: preserve-3d;
+  }
+  
+  /* Animation de défilement du gradient */
+  @keyframes gradientShift {
+    0%, 100% {
+      background-position: 0% center;
+    }
+    50% {
+      background-position: 200% center;
+    }
+  }
+  
+  /* Animation de pulsation lumineuse */
+  @keyframes titlePulse {
+    0%, 100% {
+      filter: drop-shadow(0 0 20px rgba(255, 0, 60, 0.8))
+              drop-shadow(0 0 40px rgba(255, 0, 60, 0.5))
+              drop-shadow(0 4px 8px rgba(0, 0, 0, 0.9))
+              drop-shadow(2px 2px 0 rgba(211, 30, 37, 0.8));
+    }
+    50% {
+      filter: drop-shadow(0 0 30px rgba(255, 0, 60, 1))
+              drop-shadow(0 0 60px rgba(255, 0, 60, 0.7))
+              drop-shadow(0 0 80px rgba(0, 255, 240, 0.3))
+              drop-shadow(0 4px 8px rgba(0, 0, 0, 0.9))
+              drop-shadow(2px 2px 0 rgba(211, 30, 37, 1));
+    }
+  }
+  
+  .hero-subtitle {
+    font-size: clamp(1.125rem, 2vw, 1.5rem);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-2xl);
+    line-height: 1.6;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .hero-cta {
+    margin-top: var(--space-2xl);
+  }
+  
+  .hero-scroll-indicator {
+    position: absolute;
+    bottom: var(--space-2xl);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    animation: bounce 2s infinite;
+  }
+  
+  .scroll-arrow {
+    display: block;
+    width: 24px;
+    height: 24px;
+    border-left: 2px solid var(--color-accent-cyan);
+    border-bottom: 2px solid var(--color-accent-cyan);
+    transform: rotate(-45deg);
+    box-shadow: var(--glow-cyan);
+  }
+  
+  @keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+      transform: translateY(0) translateX(-50%);
+    }
+    40% {
+      transform: translateY(-10px) translateX(-50%);
+    }
+    60% {
+      transform: translateY(-5px) translateX(-50%);
+    }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .hero-scroll-indicator {
+      animation: none;
+    }
+    
+    .hero-title {
+      animation: none;
+      /* Style statique alternatif sans animation */
+      background: linear-gradient(
+        120deg,
+        #FF003C 0%,
+        #D31E25 40%,
+        #FF6E40 100%
+      );
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+  
+  /* Mobile Styles */
+  @media (max-width: 768px) {
+    .hero {
+      min-height: 70vh;
+    }
+    
+    .hero-bg-image {
+      /* Désactiver les transformations sur mobile pour performance */
+      transform: none;
+      will-change: auto;
+    }
+    
+    .hero-container {
+      padding: var(--space-3xl) var(--container-padding);
+    }
+    
+    .hero-title {
+      font-size: clamp(2.5rem, 10vw, 4rem);
+      /* Ombres réduites sur mobile pour performance */
+      filter: drop-shadow(0 0 15px rgba(255, 0, 60, 0.8))
+              drop-shadow(0 2px 4px rgba(0, 0, 0, 0.8));
+    }
+    
+    .hero-subtitle {
+      font-size: 1rem;
+    }
+    
+    .hero-scroll-indicator {
+      bottom: var(--space-lg);
+    }
+  }
+  
+  /* Desktop enhancements */
+  @media (min-width: 1024px) {
+    .hero-content {
+      animation: fadeInUp 1s ease-out;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      .hero-content {
+        animation: none;
+      }
+    }
+  }
+</style>
+

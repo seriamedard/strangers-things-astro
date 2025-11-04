@@ -1,0 +1,251 @@
+---
+// src/components/Footer.astro
+const currentYear = new Date().getFullYear();
+
+const footerLinks = {
+  main: [
+    { label: 'Home', href: '#home' },
+    { label: 'Episodes', href: '#episodes' },
+    { label: 'Lore', href: '#lore' },
+    { label: 'Partners', href: '#partners' }
+  ],
+  social: [
+    { label: 'Netflix', href: 'https://www.netflix.com', icon: 'netflix' },
+    { label: 'Twitter', href: '#', icon: 'twitter' },
+    { label: 'Instagram', href: '#', icon: 'instagram' },
+    { label: 'YouTube', href: '#', icon: 'youtube' }
+  ]
+};
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <h3 class="footer-logo neon-flicker">STRANGER THINGS</h3>
+        <p class="footer-tagline">
+          A retro-horror web experience inspired by the neon dread of the Upside Down.
+        </p>
+      </div>
+      
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <h4 class="footer-nav-title">Navigation</h4>
+        <ul class="footer-links" role="list">
+          {footerLinks.main.map((link) => (
+            <li>
+              <a href={link.href} class="footer-link">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      
+      <div class="footer-social">
+        <h4 class="footer-nav-title">Follow Us</h4>
+        <ul class="social-links" role="list">
+          {footerLinks.social.map((link) => (
+            <li>
+              <a 
+                href={link.href} 
+                class="social-link"
+                target={link.href.startsWith('http') ? '_blank' : '_self'}
+                rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                aria-label={link.label}
+              >
+                {link.icon === 'netflix' && (
+                  <svg class="social-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 3v18l7-3v-15l-7 3zm9 0v12l5 2v-14l-5 0z"/>
+                  </svg>
+                )}
+                {link.icon === 'twitter' && (
+                  <svg class="social-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>
+                  </svg>
+                )}
+                {link.icon === 'instagram' && (
+                  <svg class="social-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                    <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                  </svg>
+                )}
+                {link.icon === 'youtube' && (
+                  <svg class="social-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                  </svg>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p class="footer-copyright">
+        &copy; {currentYear} Stranger Things Fan Site. Tous droits réservés.
+      </p>
+      <p class="footer-disclaimer">
+        Site non officiel créé à des fins de démonstration. Stranger Things est une propriété de Netflix.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--color-shadow-black);
+    border-top: 2px solid rgba(211, 30, 37, 0.3);
+    padding: var(--space-4xl) 0 var(--space-xl);
+    position: relative;
+  }
+  
+  .footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--color-glow-red) 50%,
+      transparent 100%
+    );
+    box-shadow: 0 0 10px var(--color-glow-red);
+  }
+  
+  .footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: var(--space-3xl);
+    margin-bottom: var(--space-3xl);
+    padding-bottom: var(--space-3xl);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .footer-brand {
+    max-width: 400px;
+  }
+  
+  .footer-logo {
+    font-family: var(--font-title);
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--color-primary-red);
+    letter-spacing: 0.1em;
+    margin-bottom: var(--space-md);
+  }
+  
+  .footer-tagline {
+    font-size: 0.95rem;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+  }
+  
+  .footer-nav-title {
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-accent-cyan);
+    margin-bottom: var(--space-lg);
+  }
+  
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+  
+  .footer-link {
+    font-size: 0.95rem;
+    color: var(--color-text-secondary);
+    transition: color var(--transition-base);
+  }
+  
+  .footer-link:hover {
+    color: var(--color-accent-cyan);
+    padding-left: var(--space-xs);
+  }
+  
+  .social-links {
+    list-style: none;
+    display: flex;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+  }
+  
+  .social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(0, 255, 240, 0.1);
+    border: 1px solid rgba(0, 255, 240, 0.3);
+    border-radius: var(--radius-md);
+    color: var(--color-accent-cyan);
+    transition: all var(--transition-base);
+  }
+  
+  .social-link:hover {
+    background: var(--color-accent-cyan);
+    color: var(--color-shadow-black);
+    box-shadow: var(--glow-cyan);
+    transform: translateY(-3px);
+  }
+  
+  .social-icon {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .footer-bottom {
+    text-align: center;
+  }
+  
+  .footer-copyright {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-sm);
+  }
+  
+  .footer-disclaimer {
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+    opacity: 0.7;
+    font-style: italic;
+  }
+  
+  /* Mobile Styles */
+  @media (max-width: 768px) {
+    .footer {
+      padding: var(--space-3xl) 0 var(--space-xl);
+    }
+    
+    .footer-content {
+      grid-template-columns: 1fr;
+      gap: var(--space-2xl);
+      margin-bottom: var(--space-2xl);
+      padding-bottom: var(--space-2xl);
+    }
+    
+    .footer-brand {
+      max-width: 100%;
+    }
+    
+    .footer-links {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+    
+    .social-links {
+      justify-content: flex-start;
+    }
+  }
+</style>
+
